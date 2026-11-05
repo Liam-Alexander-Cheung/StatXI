@@ -257,16 +257,32 @@ paperwork, plus optional polish.
 
 ## How to write code for this project
 
-- **One step at a time.** Build one function, explain it, verify it
-  against a real, checkable test case, then move to the next. Don't
-  generate a wholesale finished module in one pass.
+**Working mode (since 2026-11-05):** Claude writes the code, tests and
+commits; Liam owns the plan. The order is always the same:
+
+1. Liam states the goal and constraints *before* seeing a proposal, so he
+   isn't anchored by it.
+2. Claude proposes 2–3 options with trade-offs, including "do nothing",
+   and names where each one is weakest.
+3. Liam picks and amends. No code is written before the plan is agreed.
+4. Claude implements on a new branch: ≤300 lines, with a PR-style
+   description (what, why, files touched, how verified). If the work
+   needs files the plan didn't name, Claude stops and asks.
+5. Liam reviews at the plan level (does the diff match the plan?) and
+   pushes. Record the decision in `DECISIONS.md`.
+
+Liam is not aiming to understand every line. Explain how the parts
+connect and why a design was chosen, not every idiom.
+
+- **One step at a time.** Build one function, verify it against a real,
+  checkable test case, then move to the next. Don't generate a wholesale
+  finished module in one pass.
 - **Every feature ships a test.** A feature/component function isn't
   "done" until it has a companion `tests/test_<feature>.py` asserting it
   against a real, checkable oracle. See the "## Testing" section below for
   the how.
-- **Explain every new concept as it's introduced** — a new library, a
-  new Python idiom, a new SQL/regex concept — as if the reader is
-  learning it, not just approving it.
+- **Explain new concepts that change the design**: a new library, a
+  new data flow, a new modelling assumption. Skip routine idioms.
 - **Add inline code comments proactively.** Don't rely on chat-external
   explanation alone; comments should live with the code they explain.
 - **Verify, don't assume.** Run **`make test`** after any refactor, and
@@ -345,10 +361,9 @@ genuinely model-level end-to-end test (a real fit/sim), keep it
   `webapp` (branched from `features`, since it imports functions that
   only exist there — needs periodic `git merge features` to avoid
   drifting stale).
-- macOS, VS Code integrated terminal. The author is actively learning
-  git, Python, and SQL through this project — prefers being walked
-  through what a command does and why before running it, not having
-  things run autonomously without explanation.
+- macOS, VS Code integrated terminal. Claude runs the commands (tests,
+  git on a new branch) for an agreed plan, then reports what ran and the
+  result with numbers. No push and no merge: Liam does those.
 - `reports/methodology.md` is the single most useful file to read before
   touching related code — it contains the actual reasoning behind
   non-obvious decisions (why 1990 as a cutoff, why squad features are
