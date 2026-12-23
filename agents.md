@@ -30,10 +30,8 @@ right tool per sub-problem (stats where stats is correct, ML where ML
 earns its place) is the actual argument for methodological rigor — not
 "more AI is more impressive."
 
-**Team:** built by Liam, with a non-technical partner, Tomás, who is
-deliberately kept off this repo (doesn't code). Tomás owns domain
-sanity-checking, literature review, non-technical report sections, poster
-design, manual data verification, and project-management tracking.
+**Team:** solo project by Liam (no partner). Liam also owns the literature
+review, the written report, the poster and manual data checks.
 
 **Deadlines that actually matter:**
 - Jugend forscht registration: November 2026
@@ -250,8 +248,7 @@ paperwork, plus optional polish.
 10. **Projektbeschreibung** — the actual 10-15 page written report, due
     January 2027. `reports/methodology.md` is real material for this, not
     a substitute for it.
-11. **Poster & presentation** — Tomás's domain, blocked on real backtest
-    results existing.
+11. **Poster & presentation** — Liam's job, after the Projektbeschreibung.
 12. **Jugend forscht registration** — due November 2026. Just a form, but
     a real hard date.
 
